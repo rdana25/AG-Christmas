@@ -1,0 +1,12 @@
+{%- layout none -%} 
+                {
+                    "smeCartData": {{cart | json}}
+                    {%- if cart and cart.items.size > 0 -%}
+                    {%- for item in cart.items -%}
+                    ,"{{item.id}}": {{item.product | json}}
+                    {% endfor %}
+                    {%- endif -%}
+                    {%- if additional_checkout_buttons -%}
+                    ,"smeadditional_checkout_buttonsObj": {{ content_for_additional_checkout_buttons | json }}
+                    {%- endif -%}
+                }

@@ -1,0 +1,15 @@
+{
+  "name": "amara-grace-theme",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Shopify theme development workspace for Amara Grace",
+  "scripts": {
+    "dev": "shopify theme dev --store=qkgucx-0g.myshopify.com",
+    "dev:no-open": "shopify theme dev --store=qkgucx-0g.myshopify.com --no-open",
+    "list": "shopify theme list --store=qkgucx-0g.myshopify.com",
+    "open": "shopify theme open --store=qkgucx-0g.myshopify.com",
+    "push": "shopify theme push --store=qkgucx-0g.myshopify.com --unpublished"
+  }
+}
+
+

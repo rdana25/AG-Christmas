@@ -1,0 +1,437 @@
+<div class="ProductItem {% if use_horizontal %}ProductItem--horizontal{% endif %}">
+  <div class="ProductItem__Wrapper">
+<script type="application/json" data-product-variants-json="{{ product.id }}">
+  {{ product.variants | json }}
+</script>
+    {%- comment -%}
+    We are using LazySizes to efficiently choose the most appropriate image in the set. However, because internally LazySizes uses srcset, we need to make
+    sure that the image sizes we offer is not larger than the max size uploaded by the merchants.
+    {%- endcomment -%}
+
+    {%- if settings.product_image_size == 'natural' or use_horizontal -%}
+      {%- assign use_natural_size = true -%}
+    {%- else -%}
+      {%- assign use_natural_size = false -%}
+    {%- endif -%}
+
+    {%- if settings.product_show_secondary_image and product.media[1] != blank and use_horizontal != true -%}
+      {%- assign has_alternate_image = true -%}
+    {%- else -%}
+      {%- assign has_alternate_image = false -%}
+    {%- endif -%}
+
+    <a href="{{ product.url }}" class="ProductItem__ImageWrapper {% if has_alternate_image %}ProductItem__ImageWrapper--withAlternateImage{% endif %}">
+      {%- if use_horizontal -%}
+        {%- assign max_width = 125 -%}
+      {%- else -%}
+        {%- assign max_width = product.featured_media.preview_image.width -%}
+      {%- endif -%}
+
+      {%- assign media_aspect_ratio = product.featured_media.aspect_ratio | default: product.featured_media.preview_image.aspect_ratio -%}
+
+      <div class="AspectRatio AspectRatio--{% if use_natural_size %}withFallback{% else %}{{ settings.product_image_size }}{% endif %}" style="max-width: {{ max_width }}px; {% if use_natural_size %}padding-bottom: {{ 100.0 | divided_by: media_aspect_ratio }}%;{% endif %} --aspect-ratio: {{ media_aspect_ratio }}">
+        {%- comment -%}
+        IMPLEMENTATION NOTE: The alternate image (not visible by default) should be the first in the DOM, as the spinner (Image__Loader element) is
+        displayed based on the immediately previously shown image.
+        {%- endcomment -%}
+
+        {%- if has_alternate_image -%}
+          {%- capture supported_sizes -%}{%- render 'image-size', sizes: '200,300,400,600,800,900,1000,1200', image: product.media[1] -%}{%- endcapture -%}
+
+          {%- assign image_url = product.media[1] | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+
+          <img class="ProductItem__Image ProductItem__Image--alternate Image--lazyLoad Image--fadeIn" data-src="{{ image_url }}" data-widths="[{{ supported_sizes }}]" data-sizes="auto" alt="{{ product.media[1].alt | escape }}" data-media-id="{{ product.media[1].id }}">
+        {%- endif -%}
+
+        {%- capture supported_sizes -%}{%- render 'image-size', sizes: '200,400,600,700,800,900,1000,1200', image: product.featured_media -%}{%- endcapture -%}
+        {%- assign image_url = product.featured_media | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+
+        <img class="ProductItem__Image Image--lazyLoad Image--fadeIn" data-src="{{ image_url }}" data-widths="[{{ supported_sizes }}]" data-sizes="auto" alt="{{ product.featured_media.alt | escape }}" data-media-id="{{ product.featured_media.id }}">
+        <span class="Image__Loader"></span>
+
+        <noscript>
+          <img class="ProductItem__Image ProductItem__Image--alternate" src="{{ product.media[1] | img_url: '600x' }}" alt="{{ product.media[1].alt | escape }}">
+          <img class="ProductItem__Image" src="{{ product.featured_media| img_url: '600x' }}" alt="{{ product.featured_media.alt | escape }}">
+        </noscript>
+      </div>
+<div class="ProductItem__QuickAdd">QUICK ADD</div>
+      <div class="ProductItem__SizeSelector">
+       <div class="ProductItem__SizeOptions">
+  {%- if product.variants.size > 1 -%}
+    {%- for option in product.options_with_values -%}
+      {%- if option.name == 'Size' -%}
+        {%- for value in option.values -%}
+          {% comment %} Find variant that matches BOTH color and size {% endcomment %}
+          {%- assign current_color = product.selected_or_first_available_variant.option1 -%}
+          {%- assign variant = product.variants | where: 'option1', current_color | where: 'option2', value | first -%}
+          
+          {% comment %} Fallback if variant not found {% endcomment %}
+          {%- unless variant -%}
+            {%- assign variant = product.variants | where: 'option2', value | first -%}
+          {%- endunless -%}
+          
+          <div class="ProductItem__SizeOption" data-variant-id="{{ variant.id }}">
+            {{ value }}
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- else -%}
+    <div class="ProductItem__SizeOption" data-variant-id="{{ product.variants.first.id }}">
+      ONE SIZE
+    </div>
+  {%- endif -%}
+</div>
+      </div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('ProductItem__QuickAdd')) {
+      e.preventDefault();
+      e.stopPropagation();
+      document.querySelectorAll('.ProductItem__SizeSelector').forEach(selector => {
+        selector.style.display = 'none';
+      });
+      document.querySelectorAll('.ProductItem__QuickAdd').forEach(button => {
+        button.style.display = 'block';
+      });
+      const quickAdd = e.target;
+      const sizeSelector = quickAdd.nextElementSibling;
+      quickAdd.style.display = 'none';
+      sizeSelector.style.display = 'block';
+      return false;
+    }
+
+    if (e.target.classList.contains('ProductItem__SizeOption')) {
+      e.preventDefault();
+      e.stopPropagation();
+      const variantId = e.target.getAttribute('data-variant-id');
+      const productItem = e.target.closest('.ProductItem');
+      if (!variantId || variantId === '') {
+        console.error('No variant ID found for selected size');
+        return;
+      }
+      addVariantToCart(variantId, productItem);
+      return false;
+    }
+
+    if (!e.target.closest('.ProductItem__QuickAdd') && !e.target.closest('.ProductItem__SizeSelector')) {
+      document.querySelectorAll('.ProductItem__SizeSelector').forEach(selector => {
+        selector.style.display = 'none';
+      });
+      document.querySelectorAll('.ProductItem__QuickAdd').forEach(button => {
+        button.style.display = 'block';
+      });
+    }
+  });
+
+  function addVariantToCart(variantId, productItem) {
+    if (window.Shopify && Shopify.API && Shopify.API.addItemFromForm) {
+      const formData = {
+        'items': [{
+          'id': parseInt(variantId),
+          'quantity': 1
+        }]
+      };
+
+      Shopify.API.addItemFromForm(formData, function(item) {
+        showAddedToCartNotification(productItem);
+
+        if (Shopify.API.updateCartInfo) {
+          Shopify.API.updateCartInfo(function(cart) {
+            document.dispatchEvent(new CustomEvent('product:added', {
+              detail: { cart: cart, item: item }
+            }));
+            openCartDrawer();
+          });
+        } else {
+          document.dispatchEvent(new CustomEvent('product:added', {
+            detail: { item: item }
+          }));
+          document.dispatchEvent(new CustomEvent('cart:refresh'));
+          setTimeout(openCartDrawer, 300);
+        }
+      }, function(XMLHttpRequest) {
+        console.error('Error adding to cart:', XMLHttpRequest.responseJSON);
+        showErrorNotification(productItem);
+      });
+
+    } else {
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          items: [{
+            id: parseInt(variantId),
+            quantity: 1
+          }]
+        })
+      })
+      .then(response => {
+        if (!response.ok) throw new Error('Network response was not ok');
+        return response.json();
+      })
+      .then(item => {
+        showAddedToCartNotification(productItem);
+
+        if (window.Shopify && Shopify.API && Shopify.API.updateCartInfo) {
+          Shopify.API.updateCartInfo(function(cart) {
+            document.dispatchEvent(new CustomEvent('product:added', {
+              detail: { cart: cart, item: item }
+            }));
+            openCartDrawer();
+          });
+        } else {
+          document.dispatchEvent(new CustomEvent('product:added', {
+            detail: { item: item }
+          }));
+          document.dispatchEvent(new CustomEvent('cart:refresh'));
+          setTimeout(openCartDrawer, 300);
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showErrorNotification(productItem);
+      });
+    }
+  }
+
+  function openCartDrawer() {
+    const cartDrawer = document.getElementById('sidebar-cart');
+    if (cartDrawer) {
+      cartDrawer.classList.add('is-loading');
+    }
+
+    if (typeof theme !== 'undefined' && theme.CartDrawer && typeof theme.CartDrawer.open === 'function') {
+      theme.CartDrawer.open();
+    } else if (cartDrawer) {
+      cartDrawer.setAttribute('aria-hidden', 'false');
+      document.documentElement.classList.add('DrawerIsOpen', 'DrawerIsOpen--cart');
+    }
+
+    setTimeout(() => {
+      if (cartDrawer) {
+        cartDrawer.classList.remove('is-loading');
+      }
+    }, 500);
+  }
+
+  function updateCartCount(count) {
+    const cartCountElements = document.querySelectorAll('.CartCount');
+    cartCountElements.forEach(el => {
+      el.textContent = count;
+    });
+  }
+
+  function showAddedToCartNotification(productItem) {
+    const notification = document.createElement('div');
+    notification.className = 'ProductItem__Notification';
+    notification.textContent = 'Added to cart';
+    notification.style.position = 'absolute';
+    notification.style.bottom = '20px';
+    notification.style.left = '0';
+    notification.style.right = '0';
+    notification.style.background = '#000';
+    notification.style.color = '#fff';
+    notification.style.padding = '10px';
+    notification.style.textAlign = 'center';
+    notification.style.zIndex = '4';
+
+    const imageWrapper = productItem.querySelector('.ProductItem__ImageWrapper');
+    imageWrapper.appendChild(notification);
+
+    const sizeSelector = productItem.querySelector('.ProductItem__SizeSelector');
+    const quickAdd = productItem.querySelector('.ProductItem__QuickAdd');
+    if (sizeSelector) sizeSelector.style.display = 'none';
+    if (quickAdd) quickAdd.style.display = 'block';
+
+    setTimeout(() => {
+      notification.remove();
+    }, 1000);
+  }
+
+  function showErrorNotification(productItem) {
+    const notification = document.createElement('div');
+    notification.className = 'ProductItem__Notification ProductItem__Notification--error';
+    notification.textContent = 'Error adding to cart';
+    notification.style.position = 'absolute';
+    notification.style.bottom = '20px';
+    notification.style.left = '0';
+    notification.style.right = '0';
+    notification.style.background = '#ff0000';
+    notification.style.color = '#fff';
+    notification.style.padding = '10px';
+    notification.style.textAlign = 'center';
+    notification.style.zIndex = '4';
+
+    const imageWrapper = productItem.querySelector('.ProductItem__ImageWrapper');
+    if (imageWrapper) {
+      imageWrapper.appendChild(notification);
+    }
+
+    setTimeout(() => {
+      notification.remove();
+    }, 2000);
+  }
+});
+</script>
+    </a>
+    
+    {%- if show_labels -%}
+      {%- capture product_labels -%}
+        {%- for tag in product.tags -%}
+          {%- if tag contains '__label' -%}
+            <span class="ProductItem__Label Heading Text--subdued">{{ tag | split: '__label:' | last }}</span>
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if product.available -%}
+          {%- if product.compare_at_price > product.price -%}
+            <span class="ProductItem__Label ProductItem__Label--onSale Heading Text--subdued">{{ 'product.labels.on_sale' | t }}</span>
+          {%- endif -%}
+        {%- else -%}
+          <span class="ProductItem__Label ProductItem__Label--soldOut Heading Text--subdued">{{ 'product.labels.sold_out' | t }}</span>
+        {%- endif -%}
+      {%- endcapture -%}
+
+      {%- if product_labels != blank -%}
+        <div class="ProductItem__LabelList">
+          {{ product_labels }}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if show_product_info -%}
+      <div class="ProductItem__Info {% unless use_horizontal %}ProductItem__Info--{{ settings.product_info_alignment }}{% endunless %}">
+        {%- if show_vendor -%}
+          <p class="ProductItem__Vendor Heading">{{ product.vendor }}</p>
+        {%- endif -%}
+
+        <h2 class="ProductItem__Title Heading">
+          <a href="{{ product.url }}">{{ product.title }}</a>
+        </h2>
+
+        {%- if settings.show_product_rating -%}
+          {%- unless use_horizontal -%}
+            <div class="ProductItem__Rating Heading Text--subdued u-h7">
+              {%- render 'product-rating', product: product -%}
+            </div>
+          {%- endunless -%}
+        {%- endif -%}
+
+        {%- if show_color_swatch -%}
+          {%- assign color_swatch_list = '' -%}
+
+          {%- capture color_swatch -%}
+            {%- assign color_label = 'color,colour,couleur,colore,farbe,색,色,färg,farve' | split: ',' -%}
+            {%- assign color_swatch_config = settings.color_swatch_config | newline_to_br | split: '<br />' -%}
+            {%- capture color_name -%}{{ section.id }}-{{ product.id }}{%- endcapture -%}
+
+            {%- for option in product.options_with_values -%}
+              {%- assign downcased_option = option.name | downcase -%}
+
+              {%- if color_label contains downcased_option -%}
+                {%- assign variant_option = 'option' | append: forloop.index -%}
+
+                {%- for value in option.values -%}
+                  {%- assign downcased_value = value | downcase -%}
+                  {%- capture color_id -%}{{ section.id }}-{{ product.id }}-{{ forloop.index }}{%- endcapture -%}
+
+                  {%- for variant in product.variants -%}
+                    {%- if variant[variant_option] == value -%}
+                      {%- assign variant_for_value = variant -%}
+                      {%- break -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+
+                  <div class="ProductItem__ColorSwatchItem">
+                    {%- if variant_for_value.image -%}
+                      {%- capture supported_sizes -%}{%- render 'image-size', sizes: '200,400,600,700,800,900,1000,1200', image: variant_for_value.image -%}{%- endcapture -%}
+                      {%- assign variant_image_url = variant_for_value.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                    {%- endif -%}
+
+                    <input class="ColorSwatch__Radio" type="radio" name="{{ color_name }}" id="{{ color_id }}" value="{{ value | escape }}" {% if option.selected_value == value %}checked="checked"{% endif %} data-variant-url="{{ variant_for_value.url }}{% if variant_for_value.image %}#Image{{ variant_for_value.image.id }}{% endif %}" {% if variant_for_value.image %}data-image-id="{{ variant_for_value.image.id }}" data-image-url="{{ variant_image_url }}" data-image-widths="[{{ supported_sizes }}]" data-image-aspect-ratio="{{ variant_for_value.image.aspect_ratio }}"{% endif %} aria-hidden="true">
+                    <label class="ColorSwatch ColorSwatch--small {% if downcased_value == 'white' %}ColorSwatch--white{% endif %}" for="{{ color_id }}" style="{% render 'color-swatch-style', color_swatch_config: color_swatch_config, value: value %}" title="{{ value | escape }}" data-tooltip="{{ value | escape }}"></label>
+                  </div>
+                {%- endfor -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+
+          {%- if color_swatch != blank -%}
+            {%- capture color_swatch_list -%}
+              <div class="ProductItem__ColorSwatchList">
+                {{- color_swatch -}}
+              </div>
+            {%- endcapture -%}
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- if show_price_on_hover == nil -%}
+          {%- assign show_price_on_hover = settings.product_show_price_on_hover -%}
+        {%- endif -%}
+
+        {%- if show_price_on_hover and color_swatch_list != blank -%}
+          {{- color_swatch_list -}}
+        {%- endif -%}
+
+        {%- if product.template_suffix != 'coming-soon' -%}
+          <div class="ProductItem__PriceList {% if show_price_on_hover %}ProductItem__PriceList--showOnHover{% endif %} Heading">
+            {%- if product.compare_at_price > product.price -%}
+              {%- if settings.currency_code_enabled -%}
+                <span class="ProductItem__Price Price Price--highlight Text--subdued">{{ product.price | money_with_currency }}</span>
+                <span class="ProductItem__Price Price Price--compareAt Text--subdued">{{ product.compare_at_price | money_with_currency }}</span>
+              {%- else -%}
+                <span class="ProductItem__Price Price Price--highlight Text--subdued">{{ product.price | money }}</span>
+                <span class="ProductItem__Price Price Price--compareAt Text--subdued">{{ product.compare_at_price | money }}</span>
+              {%- endif -%}
+            {%- elsif product.price_varies -%}
+              {%- if settings.currency_code_enabled -%}
+                {%- capture formatted_min_price -%}{{ product.price_min | money_with_currency }}{%- endcapture -%}
+                {%- capture formatted_max_price -%}{{ product.price_max | money_with_currency }}{%- endcapture -%}
+              {%- else -%}
+                {%- capture formatted_min_price -%}{{ product.price_min | money }}{%- endcapture -%}
+                {%- capture formatted_max_price -%}{{ product.price_max | money }}{%- endcapture -%}
+              {%- endif -%}
+
+              <span class="ProductItem__Price Price Text--subdued">{{ 'collection.product.from_price_html' | t: min_price: formatted_min_price, max_price: formatted_max_price }}</span>
+            {%- else -%}
+              {%- if settings.currency_code_enabled -%}
+                <span class="ProductItem__Price Price Text--subdued">{{ product.price | money_with_currency }}</span>
+              {%- else -%}
+                <span class="ProductItem__Price Price Text--subdued">{{ product.price | money }}</span>
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+
+          {%- if product.selected_or_first_available_variant.unit_price_measurement -%}
+            <div class="ProductItem__UnitPriceMeasurement">
+              <div class="UnitPriceMeasurement Heading Text--subdued">
+                <span class="UnitPriceMeasurement__Price">{{ product.selected_or_first_available_variant.unit_price | money }}</span>
+                <span class="UnitPriceMeasurement__Separator">/ </span>
+
+                <span class="UnitPriceMeasurement__ReferenceValue" {%- if product.selected_or_first_available_variant.unit_price_measurement.reference_value == 1 -%}style="display: none"{% endif %}>
+                  {{- product.selected_or_first_available_variant.unit_price_measurement.reference_value -}}
+                </span>
+
+                <span class="UnitPriceMeasurement__ReferenceUnit">{{ product.selected_or_first_available_variant.unit_price_measurement.reference_unit }}</span>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- if show_price_on_hover == false and color_swatch_list != blank -%}
+          {{- color_swatch_list -}}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if use_horizontal -%}
+    <a href="{{ product.url }}" class="ProductItem__ViewButton Button Button--secondary hidden-pocket">{{ 'collection.product.view_product' | t }}</a>
+  {%- endif -%}
+</div>

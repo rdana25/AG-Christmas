@@ -1,0 +1,671 @@
+<footer id="section-{{ section.id }}" data-section-id="{{ section.id }}" data-section-type="footer" class="Footer {% if section.blocks.size <= 2 %}Footer--center{% endif %}" role="contentinfo">
+
+  <div class="Container">
+    {%- if section.blocks.size > 0 -%}
+      <div class="Footer__Inner">
+       <!-- First Block - Logo with Social -->
+<div class="Footer__Block Footer__Block--logo">
+  <div class="Footer__LogoWrapper">
+    <a href="{{ routes.root_url }}" class="Footer__Logo">
+      <div class="Footer__LogoCircle">
+        <img src="https://amara-grace.com/cdn/shop/files/Screenshot_2025-02-17_at_22.56.29_260x@2x.png?v=1739822209" alt="{{ shop.name }}" class="Footer__LogoImage">
+      </div>
+    </a>
+    <div class="Footer__Social">
+              <ul class="HorizontalList">
+                
+                  <li class="HorizontalList__Item">
+                    <a href="{{ settings.social_pinterest | replace_first: 'https://', '' | replace_first: 'http://', '' | prepend: 'https://' }}" class="Link Link--primary" target="_blank" rel="noopener" aria-label="Pinterest">
+                      <span class="Icon-Wrapper--clickable">{%- render 'icon' with 'pinterest' -%}</span>
+                    </a>
+                  </li>
+              
+
+               
+                  <li class="HorizontalList__Item">
+                    <a href="{{ settings.social_instagram | replace_first: 'https://', '' | replace_first: 'http://', '' | prepend: 'https://' }}" class="Link Link--primary" target="_blank" rel="noopener" aria-label="Instagram">
+                      <span class="Icon-Wrapper--clickable">{%- render 'icon' with 'instagram' -%}</span>
+                    </a>
+                  </li>
+               
+
+              
+                  <li class="HorizontalList__Item">
+                    <a href="{{ settings.social_tiktok | replace_first: 'https://', '' | replace_first: 'http://', '' | prepend: 'https://' }}" class="Link Link--primary" target="_blank" rel="noopener" aria-label="TikTok">
+                      <span class="Icon-Wrapper--clickable">{%- render 'icon' with 'tiktok' -%}</span>
+                    </a>
+                  </li>
+             
+              </ul>
+            </div>
+    
+  </div>
+</div>
+        
+        {%- for block in section.blocks -%}
+          <div class="Footer__Block Footer__Block--{{ block.type }}" {{ block.shopify_attributes }}>
+            {%- case block.type -%}
+              {%- when 'text' -%}
+                {%- if block.settings.title != blank -%}
+                  <h2 class="Footer__Title Heading u-h6">{{ block.settings.title | escape }}</h2>
+                {%- endif -%}
+
+                {%- if block.settings.content != blank -%}
+                  <div class="Footer__Content Rte">
+                    {{ block.settings.content }}
+                  </div>
+                {%- endif -%}
+
+                {%- if block.settings.show_social_media -%}
+                  {% render 'social-media', class: 'Footer__Social', spacing: 'loose' %}
+                {%- endif -%}
+
+              {%- when 'links' -%}
+                {%- assign linklist = linklists[block.settings.menu] -%}
+
+                {%- if linklist != empty -%}
+                  <h2 class="Footer__Title Heading u-h6">{{ linklist.title | escape }}</h2>
+
+                  <ul class="Linklist">
+                    {%- for link in linklist.links -%}
+                      <li class="Linklist__Item">
+                        <a href="{{ link.url }}" class="Link Link--primary">{{ link.title | escape }}</a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+
+              {%- when 'newsletter' -%}
+                {%- if block.settings.title != blank -%}
+                  <h2 class="Footer__Title Heading u-h6">{{ block.settings.title | escape }}</h2>
+                {%- endif -%}
+
+                
+
+                {%- form 'customer', id: 'footer-newsletter', class: 'Footer__Newsletter Form' -%}
+                  {%- if form.posted_successfully? -%}
+                    <p class="Form__Alert Alert Alert--success">{{ 'footer.newsletter.success' | t }}</p>
+                  {%- else -%}
+                    {%- if form.errors -%}
+                      <p class="Form__Alert Alert Alert--error">{{ form.errors.messages['email'] }}</p>
+                    {%- endif -%}
+
+                    <input type="hidden" name="contact[tags]" value="newsletter">
+                    <input type="email" name="contact[email]" class="Form__Input" aria-label="{{ 'footer.newsletter.input' | t }}" placeholder="{{ 'footer.newsletter.input' | t }}" required>
+                    <button type="submit" class="Form__Submit Button Button--primary">{{ 'footer.newsletter.submit' | t }}</button>
+                  {%- endif -%}
+                {%- endform -%}
+                  {%- if block.settings.content != blank -%}
+                  <div class="Footer__Content Rte">
+                    {{ block.settings.content }}
+                  </div>
+                {%- endif -%}
+            {%- endcase -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+ <div class="Footer__Copyright">
+        <a href="{{ routes.root_url }}" class="Footer__StoreName Heading u-h7 Link Link--secondary">COPYRIGHT © 2025, {{ shop.name }}</a>
+        <p class="Footer__ThemeAuthor">{{ powered_by_link }}</p>
+      </div>
+    <div class="Footer__Aside">
+      {%- if section.settings.show_currency_selector and shop.enabled_currencies.size > 1 -%}
+        {%- assign currency_selector = true -%}
+      {%- endif -%}
+
+      {%- if section.settings.show_locale_selector and shop.published_locales.size > 1 -%}
+        {%- assign locale_selector = true -%}
+      {%- endif -%}
+
+      {%- if locale_selector or currency_selector -%}
+        <div class="Footer__Localization">
+          {%- form 'localization', id: 'localization_form_footer', class: 'Footer__LocalizationForm' -%}
+            {%- if currency_selector -%}
+              <div class="Footer__LocalizationItem">
+                <input type="hidden" name="currency_code" value="{{ form.current_currency.iso_code }}">
+                <span class="u-visually-hidden">{{ 'footer.general.currency' | t }}</span>
+
+                <button type="button" class="SelectButton Link Link--primary u-h8" aria-haspopup="true" aria-expanded="false" aria-controls="footer-currency-popover">
+                  {{ form.current_currency.iso_code }} {% if form.current_currency.symbol %}{{ form.current_currency.symbol }}{% endif %}
+                  {%- render 'icon', icon: 'select-arrow' -%}
+                </button>
+
+                <div id="footer-currency-popover" class="Popover Popover--small Popover--noWrap" aria-hidden="true">
+                  <header class="Popover__Header">
+                    <button type="button" class="Popover__Close Icon-Wrapper--clickable" data-action="close-popover">{% render 'icon' with 'close' %}</button>
+                    <span class="Popover__Title Heading u-h4">{{ 'footer.general.currency' | t }}</span>
+                  </header>
+
+                  <div class="Popover__Content">
+                    <div class="Popover__ValueList Popover__ValueList--center" data-scrollable>
+                      {%- for currency in form.available_currencies -%}
+                        <button type="submit" name="currency_code" class="Popover__Value {% if currency.iso_code == form.current_currency.iso_code %}is-selected{% endif %} Heading Link Link--primary u-h6"  value="{{ currency.iso_code }}" {% if currency.iso_code == form.current_currency.iso_code %}aria-current="true"{% endif %}>
+                          {{ currency.iso_code }} {% if currency.symbol %}{{ currency.symbol }}{% endif %}
+                        </button>
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+
+            {%- if locale_selector -%}
+              <div class="Footer__LocalizationItem">
+                <input type="hidden" name="locale_code" value="{{ form.current_locale.iso_code }}">
+                <span class="u-visually-hidden">{{ 'footer.general.locale' | t }}</span>
+
+                <button type="button" class="SelectButton Link Link--primary u-h8" aria-haspopup="true" aria-expanded="false" aria-controls="footer-locale-popover">
+                  {{- form.current_locale.endonym_name -}}
+                  {%- render 'icon', icon: 'select-arrow' -%}
+                </button>
+
+                <div id="footer-locale-popover" class="Popover Popover--small Popover--noWrap" aria-hidden="true">
+                  <header class="Popover__Header">
+                    <button type="button" class="Popover__Close Icon-Wrapper--clickable" data-action="close-popover">{% render 'icon' with 'close' %}</button>
+                    <span class="Popover__Title Heading u-h4">{{ 'footer.general.locale' | t }}</span>
+                  </header>
+
+                  <div class="Popover__Content">
+                    <div class="Popover__ValueList Popover__ValueList--center" data-scrollable>
+                      {%- for locale in form.available_locales -%}
+                        <button type="submit" name="locale_code" class="Popover__Value {% if locale.iso_code == form.current_locale.iso_code %}is-selected{% endif %} Heading Link Link--primary u-h6" value="{{ locale.iso_code }}" {% if locale.iso_code == form.current_locale.iso_code %}aria-current="true"{% endif %}>
+                          {{- locale.endonym_name -}}
+                        </button>
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+
+     
+
+      {%- if section.settings.show_payment_methods -%}
+  {%- capture payment_methods -%}
+    {%- for type in shop.enabled_payment_types -%}
+      <li class="HorizontalList__Item">{{ type | payment_type_svg_tag }}</li>
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- if payment_methods != blank -%}
+    <div class="Footer__PaymentWrapper">
+      <ul class="Footer__PaymentList HorizontalList">
+        {{ payment_methods }}
+      </ul>
+    </div>
+  {%- endif -%}
+{%- endif -%}
+
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile Footer - Added before the desktop footer -->
+<!-- Mobile Footer - Added before the desktop footer -->
+<footer id="mobile-footer" class="MobileFooter" role="contentinfo">
+  <div class="Container">
+    <!-- Logo Block - Left Aligned -->
+    <div class="MobileFooter__Block MobileFooter__Block--logo">
+      <div class="MobileFooter__LogoWrapper">
+        <a href="{{ routes.root_url }}" class="MobileFooter__Logo">
+          <div class="MobileFooter__LogoCircle">
+            <img src="https://amara-grace.com/cdn/shop/files/Screenshot_2025-02-17_at_22.56.29_260x@2x.png?v=1739822209" alt="{{ shop.name }}" class="MobileFooter__LogoImage">
+          </div>
+        </a>
+      </div>
+    </div>
+    
+    <!-- Collapsible Sections -->
+    <div class="MobileFooter__Accordion">
+      {%- for block in section.blocks -%}
+        <div class="MobileFooter__Section">
+          <button class="MobileFooter__SectionTitle Heading u-h6" aria-expanded="true">
+            <span class="MobileFooter__SectionTitleText">
+              {%- case block.type -%}
+                {%- when 'text' -%}
+                  {{ block.settings.title | escape }}
+                {%- when 'links' -%}
+                  {%- assign linklist = linklists[block.settings.menu] -%}
+                  {{ linklist.title | escape }}
+                {%- when 'newsletter' -%}
+                  {{ block.settings.title | escape }}
+              {%- endcase -%}
+            </span>
+            <span class="MobileFooter__SectionToggle">
+              <span class="Icon-Wrapper--clickable">
+ {%- render 'icon' with 'select-arrow' -%}
+</span>
+            </span>
+          </button>
+          
+          <div class="MobileFooter__SectionContent" style="display: block;">
+            {%- case block.type -%}
+              {%- when 'text' -%}
+                {%- if block.settings.content != blank -%}
+                  <div class="MobileFooter__Content Rte">
+                    {{ block.settings.content }}
+                  </div>
+                {%- endif -%}
+                
+              {%- when 'links' -%}
+                {%- assign linklist = linklists[block.settings.menu] -%}
+                {%- if linklist != empty -%}
+                  <ul class="Linklist">
+                    {%- for link in linklist.links -%}
+                      <li class="Linklist__Item">
+                        <a href="{{ link.url }}" class="Link Link--primary">{{ link.title | escape }}</a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+                
+              {%- when 'newsletter' -%}
+                {%- form 'customer', id: 'mobile-footer-newsletter', class: 'MobileFooter__Newsletter Form' -%}
+                  {%- if form.posted_successfully? -%}
+                    <p class="Form__Alert Alert Alert--success">{{ 'footer.newsletter.success' | t }}</p>
+                  {%- else -%}
+                    {%- if form.errors -%}
+                      <p class="Form__Alert Alert Alert--error">{{ form.errors.messages['email'] }}</p>
+                    {%- endif -%}
+
+                    <input type="hidden" name="contact[tags]" value="newsletter">
+                    <input type="email" name="contact[email]" class="Form__Input" aria-label="{{ 'footer.newsletter.input' | t }}" placeholder="{{ 'footer.newsletter.input' | t }}" required>
+                    <button type="submit" class="Form__Submit Button Button--primary">{{ 'footer.newsletter.submit' | t }}</button>
+                  {%- endif -%}
+                {%- endform -%}
+                {%- if block.settings.content != blank -%}
+                  <div class="MobileFooter__Content Rte" style="padding-top:10px">
+                    {{ block.settings.content }}
+                  </div>
+                {%- endif -%}
+            {%- endcase -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    
+    <!-- Social Media -->
+    <div class="MobileFooter__Social">
+      <ul class="HorizontalList">
+        <li class="HorizontalList__Item">
+          <a href="{{ settings.social_pinterest | replace_first: 'https://', '' | replace_first: 'http://', '' | prepend: 'https://' }}" class="Link Link--primary" target="_blank" rel="noopener" aria-label="Pinterest">
+            <span class="Icon-Wrapper--clickable">{%- render 'icon' with 'pinterest' -%}</span>
+          </a>
+        </li>
+        <li class="HorizontalList__Item">
+          <a href="{{ settings.social_instagram | replace_first: 'https://', '' | replace_first: 'http://', '' | prepend: 'https://' }}" class="Link Link--primary" target="_blank" rel="noopener" aria-label="Instagram">
+            <span class="Icon-Wrapper--clickable">{%- render 'icon' with 'instagram' -%}</span>
+          </a>
+        </li>
+        <li class="HorizontalList__Item">
+          <a href="{{ settings.social_tiktok | replace_first: 'https://', '' | replace_first: 'http://', '' | prepend: 'https://' }}" class="Link Link--primary" target="_blank" rel="noopener" aria-label="TikTok">
+            <span class="Icon-Wrapper--clickable">{%- render 'icon' with 'tiktok' -%}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    
+    <!-- Copyright -->
+    <div class="MobileFooter__Copyright">
+      <a href="{{ routes.root_url }}" class="MobileFooter__StoreName Heading u-h7 Link Link--secondary">COPYRIGHT © 2025, {{ shop.name }}</a>
+      <p class="MobileFooter__ThemeAuthor">{{ powered_by_link }}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* Mobile Footer Styles */
+  .MobileFooter {
+    display: none;
+    background: var(--footer-background);
+    color: var(--footer-text-color);
+    padding: 30px 0;
+  }
+  
+  .MobileFooter__LogoWrapper {
+    text-align: left;
+    margin-bottom: 20px;
+  }
+  
+  .MobileFooter__LogoCircle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 10px;
+  }
+  
+  .MobileFooter__LogoImage {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  .MobileFooter__Accordion {
+    margin: 20px 0;
+  }
+  
+  .MobileFooter__Section {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .MobileFooter__SectionTitle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    background: none;
+    border: none;
+    color: inherit;
+    text-align: left;
+    font-size: inherit;
+    cursor: pointer;
+border-bottom: 1px solid #aba6a6;
+margin-bottom:10px;
+  }
+  
+  .MobileFooter__SectionTitleText {
+    flex-grow: 1;
+  }
+  
+  .MobileFooter__SectionToggle {
+    margin-left: 10px;
+    transition: transform 0.3s ease;
+  }
+  
+  .MobileFooter__SectionTitle[aria-expanded="true"] .MobileFooter__SectionToggle {
+    transform: rotate(180deg);
+  }
+  
+  .MobileFooter__SectionContent {
+    padding-bottom: 15px;
+  }
+  
+  .MobileFooter__Social {
+    text-align: center;
+    margin: 20px 0;
+  }
+  
+  .MobileFooter__Copyright {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  
+  /* Hide desktop footer on mobile and vice versa */
+  @media (max-width: 768px) {
+    .Footer {
+      display: none;
+    }
+    
+    .MobileFooter {
+      display: block;
+    }
+  }
+  
+  @media (min-width: 769px) {
+    .MobileFooter {
+      display: none;
+    }
+    
+    .Footer {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Mobile footer accordion functionality
+    const sectionTitles = document.querySelectorAll('.MobileFooter__SectionTitle');
+    
+    sectionTitles.forEach(title => {
+      title.addEventListener('click', function() {
+        const isExpanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', !isExpanded);
+        const content = this.nextElementSibling;
+        content.style.display = isExpanded ? 'none' : 'block';
+        
+        // Rotate the chevron icon
+        const toggle = this.querySelector('.MobileFooter__SectionToggle');
+        toggle.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+    });
+  });
+</script>
+
+
+
+
+
+
+<style>
+.Footer__Social--behind {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  opacity: 0.2;
+  width: 100%;
+  text-align: center;
+  font-size: 24px;
+}
+
+.Footer__Social--behind .Social__Link {
+  margin: 0 8px;
+  color: inherit;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.Footer__Social--behind .Social__Link:hover {
+  opacity: 0.7;
+}
+
+.fab {
+  display: inline-block;
+}
+  .Footer__LogoWrapper {
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  
+  .Footer__LogoCircle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .Footer__LogoImage {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+  .Footer__Social--behind {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    opacity: 0.2;
+    width: 100%;
+    text-align: center;
+  }
+  
+  .Footer__Social--behind .Social__Link {
+    margin: 0 8px;
+  }
+  
+  .Footer__Inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+  }
+  
+  .Footer__Country {
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: #999;
+  }
+  
+  @media (max-width: 768px) {
+    .Footer__Inner {
+      grid-template-columns: 1fr;
+    }
+    
+    .Footer__LogoCircle {
+      width: 120px;
+      height: 120px;
+    }
+  }
+</style>
+
+<style>
+.Button, .shopify-payment-button__button--unbranded, input.spr-button-primary, .spr-summary-actions-newreview, .spr-button-primary:not(input), .spr-pagination-prev>a, .spr-pagination-next>a{
+  padding: 14px 16px;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "shopify-section--footer",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_payment_methods",
+      "label": "Show payment methods",
+      "info": "Payment method icons are automatically displayed based on your Shopify payment methods.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Currency selector",
+      "info": "To add a currency, go to your [payment settings.](/admin/settings/payments)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_currency_selector",
+      "label": "Show currency selector",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Language selector",
+      "info": "To add a language, go to your [language settings.](/admin/settings/languages)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_locale_selector",
+      "label": "Show language selector",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text / social media",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "About the shop"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Text",
+          "default": "<p>Use this text area to tell your customers about your brand and vision. You can change it in the theme settings.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_social_media",
+          "label": "Show social media",
+          "info": "Make sure to have properly configured your social media in the theme settings.",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "links",
+      "name": "Links",
+      "settings": [
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "info": "This menu won't show dropdown items."
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Customers who subscribe will have their email address added to the \"accepts marketing\" [customer list](/admin/customers?query=&accepts_marketing=1)."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Newsletter"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Text",
+          "default": "<p>A short sentence describing what someone will receive by subscribing</p>"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "text",
+        "settings": {
+          "title": "SHARE YOUR STYLE WITH US",
+          "content": "<p>WE HOPE YOU LOVE AMARA GRACE AS MUCH AS WE DO. SHARE YOUR SHOT WEARING AG AND TAG US ON SOCIALS @SHOPAMARAGRACE.</p>",
+          "show_social_media": true
+        }
+      },
+      {
+        "type": "links",
+        "settings": {
+          "menu": "footer"
+        }
+      },
+      {
+        "type": "newsletter",
+        "settings": {
+          "title": "Sign up for 10% off your first order",
+          "content": "<p>Exclusive Benefits & Events.</p>"
+        }
+      }
+    ]
+  }
+}
+{% endschema %}

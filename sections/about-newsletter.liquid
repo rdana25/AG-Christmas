@@ -1,0 +1,84 @@
+{% schema %}
+  {
+    "name": "about-newsletter",
+    "settings": []
+  }
+{% endschema %}
+
+<style>
+  .newsletter-section {
+    text-align: center;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px;
+  }
+  
+  .newsletter-heading {
+    font-size: 18px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+  }
+  
+  .newsletter-subheading {
+    font-size: 14px;
+    margin-bottom: 25px;
+    letter-spacing: 0.5px;
+  }
+  
+  .newsletter-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .newsletter-input {
+    padding: 10px 15px;
+    border: 1px solid #000;
+    min-width: 250px;
+    font-size: 14px;
+  }
+  
+  .newsletter-submit {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 5px 10px;
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 480px) {
+    .newsletter-form {
+      flex-direction: column;
+    }
+    
+    .newsletter-input {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+  }
+</style>
+
+<div class="newsletter-section">
+  <p class="newsletter-subheading">BE THE FIRST TO KNOW ABOUT OUR NEW COLLECTIONS <br/> AND EXCLUSIVE OFFERS</p>
+  <!-- <p class="newsletter-subheading"></p> -->
+  
+  <!-- <div class="newsletter-email-label">EMAIL</div> -->
+  
+  {%- form 'customer', id: 'footer-newsletter', class: 'newsletter-form' -%}
+    {%- if form.posted_successfully? -%}
+      <p class="Form__Alert Alert Alert--success">{{ 'footer.newsletter.success' | t }}</p>
+    {%- else -%}
+      {%- if form.errors -%}
+        <p class="Form__Alert Alert Alert--error">{{ form.errors.messages['email'] }}</p>
+      {%- endif -%}
+
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <input type="email" name="contact[email]" class="newsletter-input Form__Input" aria-label="{{ 'footer.newsletter.input' | t }}" placeholder="Email" required>
+      <button type="submit" class="newsletter-submit Form__Submit Button " style="margin:0;padding: 7px;
+    margin-left: -51px;">→</button>
+    {%- endif -%}
+  {%- endform -%}
+</div>

@@ -1,0 +1,173 @@
+{
+  "sections": {
+    "slideshow": {
+      "type": "slideshow",
+      "blocks": {
+        "slide-0": {
+          "type": "image",
+          "settings": {
+            "apply_overlay": true,
+            "content_position": "middleCenter",
+            "subheading": "Chic, Confident, Captivating.",
+            "title": "Welcome To Chic Fit Club",
+            "button_1_text": "Shop Now",
+            "button_1_link": "shopify:\/\/collections\/all",
+            "button_2_text": "",
+            "button_2_link": ""
+          }
+        },
+        "41e75544-fa31-4bfc-a056-14217077c694": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "apply_overlay": true,
+            "content_position": "middleLeft",
+            "subheading": "Dress to Impress, Express Yourself",
+            "title": "Women Dresses",
+            "button_1_text": "Shop Now",
+            "button_1_link": "shopify:\/\/collections\/dresses",
+            "button_2_text": "",
+            "button_2_link": ""
+          }
+        },
+        "dd84d457-dc19-4bc1-b5dd-981361828f8e": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "apply_overlay": true,
+            "content_position": "middleRight",
+            "subheading": "Fashion with a Feminine Touch",
+            "title": "Women Top  Dresses",
+            "button_1_text": "Shop Now",
+            "button_1_link": "shopify:\/\/collections\/women-top",
+            "button_2_text": "",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide-0",
+        "41e75544-fa31-4bfc-a056-14217077c694",
+        "dd84d457-dc19-4bc1-b5dd-981361828f8e"
+      ],
+      "settings": {
+        "show_fullscreen": true,
+        "show_arrow": false,
+        "autoplay": true,
+        "cycle_speed": 5,
+        "text_color": "#ffffff",
+        "button_color": "#363636",
+        "button_background": "#ffffff"
+      }
+    },
+    "featured-collections": {
+      "type": "featured-collections",
+      "blocks": {
+        "featured-collection-0": {
+          "type": "collection",
+          "settings": {
+            "collection": "best-selling",
+            "title": "",
+            "grid_items_count": 8,
+            "button_text": "View all products"
+          }
+        }
+      },
+      "block_order": [
+        "featured-collection-0"
+      ],
+      "settings": {
+        "title": "",
+        "layout_mode": "grid",
+        "show_product_info": true,
+        "show_vendor": false,
+        "show_color_swatch": false,
+        "grid_mobile_items_per_row": "2",
+        "grid_desktop_items_per_row": 4
+      }
+    },
+    "text_with_image_6NgrBj": {
+      "type": "text-with-image",
+      "settings": {
+        "subheading": "",
+        "title": "Title",
+        "image_position": "right",
+        "content": "",
+        "link_text": "",
+        "link_url": ""
+      }
+    },
+    "text_with_image_fDXCQD": {
+      "type": "text-with-image",
+      "settings": {
+        "subheading": "Sub-heading",
+        "title": "Title",
+        "image_position": "left",
+        "content": "<p>Add your own custom content to give more information about your store, availability details...<\/p>",
+        "link_text": "",
+        "link_url": ""
+      }
+    },
+    "slideshow_UDhgiq": {
+      "type": "slideshow",
+      "blocks": {
+        "image_njRTWy": {
+          "type": "image",
+          "settings": {
+            "apply_overlay": false,
+            "content_position": "bottomLeft",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": ""
+          }
+        },
+        "image_L3RkAP": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "apply_overlay": true,
+            "content_position": "bottomLeft",
+            "subheading": "Slide title",
+            "title": "Tell your story",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_njRTWy",
+        "image_L3RkAP"
+      ],
+      "settings": {
+        "show_fullscreen": false,
+        "show_arrow": false,
+        "autoplay": true,
+        "cycle_speed": 5,
+        "text_color": "#ffffff",
+        "button_color": "#363636",
+        "button_background": "#ffffff"
+      }
+    },
+    "custom_liquid_WwWPUP": {
+      "type": "custom-liquid",
+      "settings": {
+        "subheading": "Sub-heading",
+        "title": "Your Liquid",
+        "liquid": ""
+      }
+    }
+  },
+  "order": [
+    "slideshow",
+    "featured-collections",
+    "text_with_image_6NgrBj",
+    "text_with_image_fDXCQD",
+    "slideshow_UDhgiq",
+    "custom_liquid_WwWPUP"
+  ]
+}

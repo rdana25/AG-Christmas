@@ -1,0 +1,309 @@
+<style>
+  .faq-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  
+  .faq-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #333;
+  }
+  
+  .faq-category {
+    margin-bottom: 40px;
+  }
+  
+  .category-title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e0e0e0;
+    color: #444;
+  }
+  
+  .faq-item {
+    margin-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 15px;
+  }
+  
+  .faq-question {
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    color: #333;
+  }
+  
+  .faq-question:after {
+    content: '+';
+    font-size: 1.5rem;
+    color: #666;
+  }
+  
+  .faq-question.active:after {
+    content: '-';
+  }
+  
+  .faq-answer {
+    display: none;
+    padding: 10px 0 10px 20px;
+    color: #555;
+    line-height: 1.6;
+  }
+  
+  .faq-answer.show {
+    display: block;
+  }
+  
+  .faq-number {
+    margin-right: 8px;
+    font-weight: bold;
+  }
+
+  .faq-email {
+    position: relative;
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #000;
+    color: #fff;
+    border: 2px solid #000;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.45s cubic-bezier(.785, .135, .15, .86);
+    z-index: 1;
+    min-width: 200px;
+    text-align: center;
+    margin: 0 auto;
+    width: auto;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .faq-email::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    background: #fff;
+    transform: translateX(-100%);
+    transition: transform .45s cubic-bezier(.785,.135,.15,.86);
+    z-index: -1;
+  }
+
+  .faq-email:hover {
+    color: #000;
+    background-color: #fff;
+  }
+
+  .faq-email:hover::before {
+    transform: translateX(0);
+  }
+
+  .faq-email::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border: 2px solid #000;
+    box-sizing: border-box;
+    opacity: 0;
+    transition: all .45s cubic-bezier(.785,.135,.15,.86);
+  }
+
+  .faq-email:hover::after {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  /* Mobile responsiveness */
+  @media (max-width: 768px) {
+    .faq-email {
+      padding: 12px 20px;
+      font-size: 14px;
+      min-width: 150px;
+    }
+    
+    .faq-container {
+      padding: 15px;
+    }
+    
+    .faq-title {
+      font-size: 1.5rem;
+    }
+    
+    .category-title {
+      font-size: 1.2rem;
+    }
+    
+    .faq-question {
+      font-size: 1rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .faq-email {
+      padding: 10px 15px;
+      font-size: 13px;
+      min-width: 120px;
+    }
+    
+    h3[style*="font-size:25px"] {
+      font-size: 20px !important;
+    }
+  }
+</style>
+
+<div class="faq-container">
+  <h1 class="faq-title">Frequently Asked Questions</h1>
+  
+  <div class="faq-content">
+    <!-- Shipping & Delivery -->
+    <div class="faq-category">
+      <h2 class="category-title">Shipping & Delivery</h2>
+      
+      <div class="faq-item">
+        <div class="faq-question"> Do you offer free shipping?</div>
+        <div class="faq-answer">Yes, we offer free shipping on all orders over $400.</div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question"> What are your delivery times in the UAE?</div>
+        <div class="faq-answer">Orders shipped within the UAE are delivered within 1-2 days.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question"> What are your delivery times internationally?</div>
+        <div class="faq-answer">International shipping typically takes 5-7 business days, depending on the destination and shipping method chosen at checkout.</div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">Where do you ship from & to?</div>
+        <div class="faq-answer">We ship from Dubai, where all of our pieces are thoughtfully manufactured. 
+          We offer worldwide shipping; however, if your destination is not available at checkout, please contact us at support@amara-grace.com and we’ll be happy to assist you.</div>
+      </div>
+      
+      
+    <!-- Orders & Stock -->
+    <div class="faq-category">
+      <h2 class="category-title">Orders & Stock</h2>
+      
+      <div class="faq-item">
+        <div class="faq-question"> What if I want an item that is out of stock?</div>
+        <div class="faq-answer">If an item is out of stock, you can sign up for restock notifications to be alerted as soon as it becomes available or email us at support@amara-grace.com.</div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question"> Can I change my shipping address?</div>
+        <div class="faq-answer">Yes, you can update your shipping address if the order has not yet been processed. Once processed and dispatched, changes may not be possible.</div>
+      </div>
+    </div>
+    
+    <!-- Customs & Taxes -->
+    <div class="faq-category">
+      <h2 class="category-title">Customs & Taxes</h2>
+      
+      <div class="faq-item">
+        <div class="faq-question"> Who pays for Customs, Duties, and Taxes?</div>
+        <div class="faq-answer">Amara Grace is not responsible for any import duties, taxes, custom fee or any other charges issued by your local government. These charges are the responsibility of the customer and the funds are received exclusively by your local government.</div>
+      </div>
+    </div>
+    
+    <!-- Sizing & Returns -->
+    <div class="faq-category">
+      <h2 class="category-title">Sizing & Returns</h2>
+      
+      <div class="faq-item">
+        <div class="faq-question"> How do I know what size to order?</div>
+        <div class="faq-answer">Please refer to our general size guide which is also available on each product page.</div>
+      </div>
+
+       <div class="faq-item">
+        <div class="faq-question"> How do I request a return? </div>
+        <div class="faq-answer">To request a return, please email support@amara-grace.com within 48 hours of receiving your item(s). Please include your order number in the subject line and the reason for your return.
+Please allow up to 48 business hours for us to get back to you with next steps.</div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">Can I return an item that was bought on sale?</div>
+        <div class="faq-answer">In line with our returns policy, items purchased during sale or promotional periods are final and not eligible for return.</div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question"> How long does it take to get a refund?</div>
+        <div class="faq-answer">Refunds are processed within 5–10 business days after we receive and inspect your returned item. Please note that the exact timing may vary depending on your bank or payment provider.</div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">How long do I have to send back an item for return?</div>
+        <div class="faq-answer">You have 14 days from the date of delivery to return your item(s).</div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">Do I have to pay for shipping if I want to return an item?</div>
+        <div class="faq-answer">Return shipping costs are the responsibility of the customer, unless the product is defective in which case the return will be free of charge. Amara Grace reserves the right to refuse a return on any item received back if in an unsatisfactory condition.</div>
+      </div>
+    </div>
+    
+    <!-- Order Issues -->
+    <div class="faq-category">
+      <h2 class="category-title">Order Issues</h2>
+      
+      <div class="faq-item">
+        <div class="faq-question">When will my order ship?</div>
+        <div class="faq-answer">Orders are processed and shipped within 2–5 business days after payment confirmation.</div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question"> My item is damaged, what do I do?</div>
+        <div class="faq-answer">We ensure to check all items before packing and sending, however if for some reason your item arrives damaged, please email suport@amara-grace.com within 48 hours of delivery with photos and your order number. Items received damaged will be handled on a case by case basis.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div style="text-align:center; padding-bottom:20px">
+  <h3 style="text-transform:uppercase;font-size:25px;">Still have questions?</h3>
+  <a class="faq-email" href="https://amara-grace.com/pages/contact">EMAIL US</a>
+  
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const questions = document.querySelectorAll('.faq-question');
+  
+  questions.forEach(question => {
+    question.addEventListener('click', () => {
+      const answer = question.nextElementSibling;
+      question.classList.toggle('active');
+      answer.classList.toggle('show');
+    });
+  });
+ function closeModal() {
+      document.getElementById('signupModal').style.display = 'none';
+      const emailInput = document.querySelector('#newsletterForm input[type="email"]');
+      if (emailInput) emailInput.value = "";
+    }
+// email us form
+  window.addEventListener('click', function (e) {
+      const modal = document.getElementById('signupModal');
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+});
+</script>

@@ -1,0 +1,298 @@
+
+<style>
+  .size-guide-container {
+   
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    color: #333;
+    text-align: center;
+  }
+  
+  .size-guide-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+    font-weight: bold;
+  }
+  
+  .size-section-title {
+    font-size: 22px;
+    margin: 40px 0 20px 0;
+    font-weight: bold;
+    text-align: center;
+  }
+  
+  .size-table {
+    width: 100%;
+     border-collapse: separate; 
+  border-spacing: 10px 0;
+    margin: 30px auto;
+    
+    background-color: transparent;
+  }
+  
+  .size-table th, .size-table td {
+    padding: 12px 15px;
+    border: 1px solid #ddd !important;
+    text-align: center;
+  }
+  
+  .size-table th {
+    font-weight: bold;
+    background-color: transparent;
+  }
+  
+  .measurement-instructions {
+    margin: 40px auto;
+    max-width: 840px;
+    text-align: left;
+    line-height: 1.6;
+  }
+  
+  .measurement-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  
+  .unit-toggle {
+    display: block;
+    margin: 10px 0 20px;
+    cursor:pointer;
+    {% comment %} font-weight: bold; {% endcomment %}
+  }
+  
+  .country-selector {
+    display: inline-block;
+    margin-left: 10px;
+  }
+  
+  .country-selector select {
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: white;
+  }
+  
+  .contact-note {
+   
+    font-style: italic;
+    line-height: 1.6;
+  }
+  
+  .size-value {
+    font-weight: normal;
+  }
+</style>
+
+<div class="size-guide-container">
+  <h1 class="size-guide-title">SIZE GUIDE</h1>
+  
+  <div class="measurement-instructions">
+    <h2 class="size-section-title">HOW TO MEASURE</h2>
+    
+   
+    <p><b>CHEST: </b>Measure around the fullest part of your chest, keeping the tape measure level and comfortably snug—not tight.</p>
+    
+   
+    <p><b>WAIST: </b>Measure around the narrowest part of your waist, typically just above your belly button.</p>
+    
+    
+    <p><b>HIPS: </b> Measure around the fullest part of your hips and bottom, ensuring the tape is level all the way around..</p>
+  </div>
+
+  <div class="unit-toggle">CM | INCH</div>
+
+  <h2 class="size-section-title">General Size Chart</h2>
+  <table class="size-table" id="clothing-size-table">
+    <thead>
+      <tr>
+        <th>SIZE</th>
+        <th>
+          <span class="country-selector">
+            <select id="clothing-country-select">
+              <option value="uk">UK</option>
+              <option value="us">US</option>
+              <option value="eu">EU</option>
+            </select>
+          </span>
+        </th>
+        <th>CHEST</th>
+        <th>WAIST</th>
+        <th>HIPS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>XS</td>
+        <td class="size-value" data-uk="6" data-us="2" data-eu="34">6</td>
+        <td>82-85</td>
+        <td>64-67</td>
+        <td>86-89</td>
+      </tr>
+      <tr>
+        <td>S</td>
+        <td class="size-value" data-uk="8" data-us="4" data-eu="36">8</td>
+        <td>86-88</td>
+        <td>68-71</td>
+        <td>90-93</td>
+      </tr>
+      <tr>
+        <td>M</td>
+        <td class="size-value" data-uk="10" data-us="6" data-eu="38">10</td>
+        <td>90-93</td>
+        <td>72-75</td>
+        <td>94-97</td>
+      </tr>
+      <tr>
+        <td>L</td>
+        <td class="size-value" data-uk="12" data-us="8" data-eu="40">12</td>
+        <td>94-97</td>
+        <td>76-80</td>
+        <td>98-101</td>
+      </tr>
+      <tr>
+        <td>XL</td>
+        <td class="size-value" data-uk="14" data-us="10" data-eu="42">14</td>
+        <td>98-101</td>
+        <td>81-85</td>
+        <td>102-105</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="measurement-instructions">
+    <div class="measurement-title">LENGTH:</div>
+    <p>Begin at the base of your neck, just above the collarbones, and let the tape measure fall straight down to where you want the garment to end.</p>
+  </div>
+
+  <div class="unit-toggle">CM | INCH</div>
+
+  <h2 class="size-section-title">Length Measurement</h2>
+  <table class="size-table" id="length-size-table">
+    <thead>
+      <tr>
+        <th>SIZE</th>
+        <th>MINI</th>
+        <th>MIDI</th>
+        <th>MAXI</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>XS</td>
+        <td>80-83</td>
+        <td>105-110</td>
+        <td>141-146</td>
+      </tr>
+      <tr>
+        <td>S</td>
+        <td>84-87</td>
+        <td>109-114</td>
+        <td>145-150</td>
+      </tr>
+      <tr>
+        <td>M</td>
+        <td>88-91</td>
+        <td>113-118</td>
+        <td>149-154</td>
+      </tr>
+      <tr>
+        <td>L</td>
+        <td>92-95</td>
+        <td>117-122</td>
+        <td>153-158</td>
+      </tr>
+      <tr>
+        <td>XL</td>
+        <td>96-99</td>
+        <td>121-126</td>
+        <td>157-162</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="contact-note" style=" margin-top: 70px;
+    margin-bottom:70px;">
+    Our size charts are tab based as a guide. To ensure the perfect fit, we would recommend taking your measurements using the above directions. Please note that all measurements come with a tolerance of ±1cm.
+    <br><br>
+    Our designs embrace a variety of shapes and sizes. Whilst most pieces run true to size, some offer a tailored allowance, extra stretch, or an oversized fit. If you're between sizes, you'll find our recommendations with individual product page.
+    <br><br>
+    For further assistance, contact us at <strong><a href="mailto:support@amaragrace.com" style="color:#000" >support@amaragrace.com</a> </strong> or DM us on Instagram <b>@shopamaragrace</b>. We're here to ensure
+    your experience is exceptional as our design. We're here to help!
+  </p>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const clothingCountrySelect = document.getElementById('clothing-country-select');
+    const clothingSizeValues = document.querySelectorAll('#clothing-size-table .size-value');
+
+    // Handle country switch
+    clothingCountrySelect.addEventListener('change', function () {
+      const selectedCountry = this.value;
+      clothingSizeValues.forEach(cell => {
+        const sizeValue = cell.getAttribute(`data-${selectedCountry}`);
+        cell.textContent = sizeValue;
+      });
+    });
+
+    // Initialize unit toggles
+    const unitToggles = document.querySelectorAll('.unit-toggle');
+
+    unitToggles.forEach(toggle => {
+      toggle.dataset.unit = 'cm'; // default state
+      toggle.innerHTML = '<b>CM</b> | INCH';
+
+      toggle.addEventListener('click', function () {
+        const isCM = this.dataset.unit === 'cm';
+        const newUnit = isCM ? 'inch' : 'cm';
+        this.dataset.unit = newUnit;
+
+        // Update toggle UI
+        this.innerHTML = newUnit === 'cm' ? '<b>CM</b> | INCH' : 'CM | <b>INCH</b>';
+
+        // Get the next table related to this toggle
+        let table = this.nextElementSibling;
+        while (table && table.tagName !== 'TABLE') {
+          table = table.nextElementSibling;
+        }
+
+        if (!table) return;
+
+        // Convert measurements in that table
+        const rows = table.querySelectorAll('tbody tr');
+
+        rows.forEach(row => {
+          const cells = row.querySelectorAll('td');
+
+          for (let i = 1; i < cells.length; i++) { // Skip SIZE column (index 0)
+            const cell = cells[i];
+
+            if (!cell.dataset.original) {
+              cell.dataset.original = cell.textContent.replace(/"/g, '').trim();
+            }
+
+            const originalValue = cell.dataset.original;
+
+            if (originalValue.includes('-')) {
+              const [min, max] = originalValue.split('-').map(Number);
+              if (!isNaN(min) && !isNaN(max)) {
+                cell.textContent = newUnit === 'inch'
+                  ? `${Math.round(min / 2.54)}-${Math.round(max / 2.54)}"`
+                  : `${min}-${max}`;
+              }
+            } else {
+              const num = parseFloat(originalValue);
+              if (!isNaN(num)) {
+                cell.textContent = newUnit === 'inch'
+                  ? `${Math.round(num / 2.54)}"`
+                  : `${Math.round(num)}`;
+              }
+            }
+          }
+        });
+      });
+    });
+  });
+</script>
+

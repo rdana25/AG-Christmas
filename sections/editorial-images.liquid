@@ -1,0 +1,118 @@
+{% schema %}
+{
+  "name": "Editorial Images",
+  "settings": [
+    { "type": "image_picker", "id": "image1", "label": "Image 1" },
+    { "type": "image_picker", "id": "image2", "label": "Image 2" },
+    { "type": "image_picker", "id": "image3", "label": "Image 3" },
+    { "type": "image_picker", "id": "image4", "label": "Image 4" },
+    { "type": "image_picker", "id": "image5", "label": "Image 5" },
+    { "type": "image_picker", "id": "image6", "label": "Image 6" },
+    { "type": "image_picker", "id": "image7", "label": "Image 7" },
+    { "type": "image_picker", "id": "image8", "label": "Image 8" },
+    { "type": "image_picker", "id": "image9", "label": "Image 9" },
+    { "type": "image_picker", "id": "image10", "label": "Image 10" }
+  ]
+}
+{% endschema %}
+
+<h1 style="text-align:center;margin:40px; font-size:40px;"></h1>
+<div class="editorial-scroll-wrapper">
+  <div class="editorial-scroll">
+    {% for i in (1..10) %}
+      {% assign setting_key = 'image' | append: i %}
+      {% assign img = section.settings[setting_key] %}
+      {% if img != blank %}
+        <div class="editorial-image">
+          <img src="{{ img | image_url }}" alt="Look {{ i }}">
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  body::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+.editorial-scroll-wrapper {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  width: 100vw;
+  cursor: grab;
+margin-bottom:80px;
+  /* Hide scrollbar */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE/Edge */
+}
+
+.editorial-scroll-wrapper::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+
+.editorial-scroll {
+  display: flex;
+  gap: 0;
+  width: max-content;
+}
+
+.editorial-image {
+  flex: 0 0 33.3333vw; /* 3 images per 100vw */
+  height: 100vh;
+  overflow: hidden;
+}
+
+.editorial-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+</style>
+
+<script>
+  const scrollWrapper = document.querySelector('.editorial-scroll-wrapper');
+
+  let isDown = false;
+  let startX;
+  let scrollLeft;
+
+  scrollWrapper.addEventListener('mousedown', (e) => {
+    isDown = true;
+    scrollWrapper.classList.add('grabbing');
+    startX = e.pageX - scrollWrapper.offsetLeft;
+    scrollLeft = scrollWrapper.scrollLeft;
+  });
+
+  scrollWrapper.addEventListener('mouseleave', () => {
+    isDown = false;
+    scrollWrapper.classList.remove('grabbing');
+  });
+
+  scrollWrapper.addEventListener('mouseup', () => {
+    isDown = false;
+    scrollWrapper.classList.remove('grabbing');
+  });
+
+  scrollWrapper.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - scrollWrapper.offsetLeft;
+    const walk = (x - startX) * 1.5; // scroll speed
+    scrollWrapper.scrollLeft = scrollLeft - walk;
+  });
+
+  // Touch support
+  scrollWrapper.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+    scrollLeft = scrollWrapper.scrollLeft;
+  });
+
+  scrollWrapper.addEventListener('touchmove', (e) => {
+    const x = e.touches[0].clientX;
+    const walk = (x - startX) * 1.5;
+    scrollWrapper.scrollLeft = scrollLeft - walk;
+  });
+</script>
