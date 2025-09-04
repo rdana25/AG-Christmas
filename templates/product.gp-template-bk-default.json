@@ -1,1 +1,162 @@
-{"order":["main","product-recommendations","170068030429e3f3ae"],"sections":{"170068030429e3f3ae":{"type":"apps","settings":{"include_margins":true}},"main":{"type":"main-product","blocks":{"buy_buttons":{"type":"buy_buttons","settings":{"show_price_in_button":true,"show_payment_button":true}},"description":{"type":"description","settings":{}},"product_meta":{"type":"product_meta","settings":{"show_vendor":false,"show_sku":false,"show_product_rating":false,"show_taxes_included":false}},"quantity_selector":{"type":"quantity_selector","settings":{"show_label":false}},"share_buttons":{"type":"share_buttons","settings":{}},"variant_selector":{"type":"variant_selector","settings":{"selector_mode":"dropdown","show_color_swatch":false,"show_color_carousel":true,"size_chart":"size-guide"}}},"block_order":["product_meta","variant_selector","quantity_selector","buy_buttons","description","share_buttons"],"custom_css":[],"settings":{"image_size":"small","stack_images":true,"show_thumbnails":true,"enable_image_zoom":true,"enable_video_looping":true}},"product-recommendations":{"type":"product-recommendations","blocks":{"product_6KetcD":{"type":"product","settings":{"product":"cassidy-linen-shirt"}},"product_9ztzYR":{"type":"product","settings":{"product":"monica-mini-dress"}},"product_AUfffd":{"type":"product","settings":{"product":"cassidy-linen-skirt"}},"product_L4qeVK":{"type":"product","settings":{"product":"seline-maxi-dress"}},"product_PaMwNy":{"type":"product","settings":{"product":"seraphina-silk-trousers"}},"product_Pw3C3B":{"type":"product","settings":{"product":"ava-maxi-dress"}},"product_QDchFn":{"type":"product","settings":{"product":""}},"product_YWjj4J":{"type":"product","settings":{"product":"mimi-top"}},"product_nJd3Tp":{"type":"product","settings":{"product":"aria-maxi-dress"}}},"block_order":["product_QDchFn","product_Pw3C3B","product_PaMwNy","product_6KetcD","product_9ztzYR","product_L4qeVK","product_nJd3Tp","product_YWjj4J","product_AUfffd"],"settings":{"heading":"You may also like","show_product_info":true,"show_vendor":false,"show_color_swatch":false}}}}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "order": [
+    "main",
+    "product-recommendations",
+    "170068030429e3f3ae"
+  ],
+  "sections": {
+    "170068030429e3f3ae": {
+      "settings": {
+        "include_margins": true
+      },
+      "type": "apps"
+    },
+    "main": {
+      "block_order": [
+        "product_meta",
+        "variant_selector",
+        "quantity_selector",
+        "buy_buttons",
+        "description",
+        "share_buttons"
+      ],
+      "blocks": {
+        "buy_buttons": {
+          "settings": {
+            "show_payment_button": true,
+            "show_price_in_button": true
+          },
+          "type": "buy_buttons"
+        },
+        "description": {
+          "settings": {},
+          "type": "description"
+        },
+        "product_meta": {
+          "settings": {
+            "show_product_rating": false,
+            "show_sku": false,
+            "show_taxes_included": false,
+            "show_vendor": false
+          },
+          "type": "product_meta"
+        },
+        "quantity_selector": {
+          "settings": {
+            "show_label": false
+          },
+          "type": "quantity_selector"
+        },
+        "share_buttons": {
+          "settings": {},
+          "type": "share_buttons"
+        },
+        "variant_selector": {
+          "settings": {
+            "selector_mode": "dropdown",
+            "show_color_carousel": true,
+            "show_color_swatch": false,
+            "size_chart": "size-guide"
+          },
+          "type": "variant_selector"
+        }
+      },
+      "custom_css": [
+        ".Product__SlideshowNavScroller {display: flex; flex-direction: column; position: relative; top: -610px; height: 400px; overflow: scroll; -ms-overflow-style: none; scrollbar-width: none;}"
+      ],
+      "settings": {
+        "enable_image_zoom": true,
+        "enable_video_looping": true,
+        "image_size": "small",
+        "show_thumbnails": true,
+        "stack_images": false
+      },
+      "type": "main-product"
+    },
+    "product-recommendations": {
+      "block_order": [
+        "product_QDchFn",
+        "product_Pw3C3B",
+        "product_PaMwNy",
+        "product_6KetcD",
+        "product_9ztzYR",
+        "product_L4qeVK",
+        "product_nJd3Tp",
+        "product_YWjj4J",
+        "product_AUfffd"
+      ],
+      "blocks": {
+        "product_6KetcD": {
+          "settings": {
+            "product": "cassidy-linen-shirt"
+          },
+          "type": "product"
+        },
+        "product_9ztzYR": {
+          "settings": {
+            "product": "monica-mini-dress"
+          },
+          "type": "product"
+        },
+        "product_AUfffd": {
+          "settings": {
+            "product": "cassidy-linen-skirt"
+          },
+          "type": "product"
+        },
+        "product_L4qeVK": {
+          "settings": {
+            "product": "seline-maxi-dress"
+          },
+          "type": "product"
+        },
+        "product_PaMwNy": {
+          "settings": {
+            "product": "seraphina-silk-trousers"
+          },
+          "type": "product"
+        },
+        "product_Pw3C3B": {
+          "settings": {
+            "product": "ava-maxi-dress"
+          },
+          "type": "product"
+        },
+        "product_QDchFn": {
+          "settings": {
+            "product": ""
+          },
+          "type": "product"
+        },
+        "product_YWjj4J": {
+          "settings": {
+            "product": "mimi-top"
+          },
+          "type": "product"
+        },
+        "product_nJd3Tp": {
+          "settings": {
+            "product": "aria-maxi-dress"
+          },
+          "type": "product"
+        }
+      },
+      "settings": {
+        "heading": "You may also like",
+        "show_color_swatch": false,
+        "show_product_info": true,
+        "show_vendor": false
+      },
+      "type": "product-recommendations"
+    }
+  }
+}

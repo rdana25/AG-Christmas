@@ -1,1 +1,292 @@
-{"order":["slideshow","featured-collections","custom_liquid_DprVVh","text_with_image_6NgrBj","text_with_image_fDXCQD","slideshow_UDhgiq","1741704941fd7a028f","text_with_image_xw7GtA","blog_posts_YfEt6m","text_with_image_UetTVi","follow-on-social","17447532285aaa6f82"],"sections":{"1741704941fd7a028f":{"block_order":["annify_announcement_bar_app_section_EMytkP"],"blocks":{"annify_announcement_bar_app_section_EMytkP":{"settings":{"annify_block":0},"type":"shopify://apps/annify-announcement-bar/blocks/app-section/b7f3deb1-f754-4527-8fe4-1ecb66093650"}},"disabled":true,"settings":{"include_margins":true},"type":"apps"},"17447532285aaa6f82":{"block_order":["socialwidget_instafeed_base_widget_B8tqQ8"],"blocks":{"socialwidget_instafeed_base_widget_B8tqQ8":{"settings":{},"type":"shopify://apps/socialwidget-instafeed/blocks/base-widget/508b8d5b-b176-4dc6-a0ba-2b222db6eb79"}},"custom_css":[],"settings":{"include_margins":true},"type":"apps"},"blog_posts_YfEt6m":{"block_order":["blog_MRNLmR"],"blocks":{"blog_MRNLmR":{"settings":{"blog":"news"},"type":"blog"}},"disabled":true,"settings":{"button_link":"","button_text":"","show_category":true,"subheading":"","title":"OUR JOURNEY SO FAR"},"type":"blog-posts"},"custom_liquid_DprVVh":{"custom_css":["h2 {width: 50% !important; margin: auto !important; font-size: 35px !important;}","@media only screen and (max-width: 768px) {h2 {width: 90% !important; margin: auto !important; font-size: 28px !important; padding: 0 10px; }}"," /* Extra small devices (phones, 480px and below) */@media only screen and (max-width: 480px) {h2 {font-size: 24px !important; /* Even smaller text for tiny screens */ }}"],"settings":{"liquid":"","subheading":"","title":"Timeless, Seasonless, Trendless"},"type":"custom-liquid"},"featured-collections":{"block_order":["featured-collection-0"],"blocks":{"featured-collection-0":{"settings":{"button_text":"View all products","collection":"frontpage","grid_items_count":8,"title":""},"type":"collection"}},"settings":{"grid_desktop_items_per_row":4,"grid_mobile_items_per_row":"2","layout_mode":"grid","show_color_swatch":false,"show_product_info":true,"show_vendor":false,"title":""},"type":"featured-collections"},"follow-on-social":{"settings":{},"type":"follow-on-social"},"slideshow":{"block_order":["slide-0","41e75544-fa31-4bfc-a056-14217077c694","dd84d457-dc19-4bc1-b5dd-981361828f8e"],"blocks":{"41e75544-fa31-4bfc-a056-14217077c694":{"disabled":true,"settings":{"apply_overlay":true,"button_1_link":"shopify://collections/dresses","button_1_text":"Shop Now","button_2_link":"","button_2_text":"","content_position":"middleLeft","subheading":"Dress to Impress, Express Yourself","title":"Women Dresses"},"type":"image"},"dd84d457-dc19-4bc1-b5dd-981361828f8e":{"disabled":true,"settings":{"apply_overlay":true,"button_1_link":"shopify://collections/women-top","button_1_text":"Shop Now","button_2_link":"","button_2_text":"","content_position":"middleRight","subheading":"Fashion with a Feminine Touch","title":"Women Top  Dresses"},"type":"image"},"slide-0":{"settings":{"apply_overlay":false,"button_1_link":"shopify://collections/all","button_1_text":"","button_2_link":"","button_2_text":"","content_position":"bottomLeft","image":"shopify://shop_images/Amara_Grace_Studio_39_copy_98900d5e-c048-48fe-a13d-54a49f4b6a0e.jpg","mobile_image":"shopify://shop_images/Amara_Grace_Studio_21_copy_dead22f1-1c48-4e11-b400-6263eaa8c1e3.jpg","subheading":"","title":"Everlasting Elegance"},"type":"image"}},"custom_css":[],"settings":{"autoplay":true,"button_background":"#ffffff","button_color":"#363636","cycle_speed":5,"show_arrow":false,"show_fullscreen":true,"text_color":"#ffffff"},"type":"slideshow"},"slideshow_UDhgiq":{"block_order":["image_njRTWy","image_L3RkAP"],"blocks":{"image_L3RkAP":{"disabled":true,"settings":{"apply_overlay":true,"button_1_link":"","button_1_text":"","button_2_link":"","button_2_text":"","content_position":"bottomLeft","subheading":"Slide title","title":"Tell your story"},"type":"image"},"image_njRTWy":{"settings":{"apply_overlay":false,"button_1_link":"","button_1_text":"","button_2_link":"","button_2_text":"","content_position":"bottomLeft","image":"shopify://shop_images/Untitled_designedf.png","subheading":"","title":""},"type":"image"}},"settings":{"autoplay":true,"button_background":"#ffffff","button_color":"#363636","cycle_speed":5,"show_arrow":false,"show_fullscreen":false,"text_color":"#ffffff"},"type":"slideshow"},"text_with_image_6NgrBj":{"custom_css":["h2 {width: 70% !important; margin: auto !important; font-size: 35px !important;}","p {font-size: 16px;}","@media only screen and (max-width: 768px) {h2 {width: 90% !important; /* Takes more width on small screens */ font-size: 28px !important; /* Smaller font size for mobile */ padding: 0 10px; /* Adds some side padding */ }}"," /* Extra small devices (phones, 480px and below) */@media only screen and (max-width: 480px) {h2 {font-size: 24px !important; /* Even smaller text for tiny screens */ }}"],"settings":{"content":"\u003cp\u003eStep into the world of Amara Grace through our Editorial Gallery. Discover our pieces in a new light—captured in a sun-soaked location that evokes a sense of calm, escape, and warm-weather ease. From coastal textures to resort-inspired moments, explore how our seasonless staples come to life beyond the studio.\u003c/p\u003e","image":"shopify://shop_images/Tezza-2592.jpg","image_position":"left","link_text":"EXPLORE","link_url":"https://amara-grace.com/pages/lookbook","subheading":"","title":"EDITORIAL"},"type":"text-with-image"},"text_with_image_UetTVi":{"disabled":true,"settings":{"content":"\u003cp\u003eLorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus luctus urna sed urna\u003cbr/\u003eultricies ac tempor dui sagittis. In condimentum facilisis porta. Sed nec diam eu diam\u003cbr/\u003emattis viverra. Nulla fringilla, orci ac euismod semper, magna diam porttitor mauris,\u003cbr/\u003equis sollicitudin sapien justo in libero. Vestibulum mollis mauris\u003c/p\u003e","image":"shopify://shop_images/41d7f141563921d89420500caf81cf70.jpg","image_position":"left","link_text":"","link_url":"","subheading":"","title":"OUR PROMISE"},"type":"text-with-image"},"text_with_image_fDXCQD":{"disabled":true,"settings":{"content":"\u003cp\u003eAdd your own custom content to give more information about your store, availability details...\u003c/p\u003e","image_position":"left","link_text":"","link_url":"","subheading":"Sub-heading","title":"Title"},"type":"text-with-image"},"text_with_image_xw7GtA":{"disabled":true,"settings":{"content":"\u003cp\u003eLorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus luctus urna sed urna ultricies ac tempor dui\u003cbr/\u003esagittis. In condimentum facilisis porta. Sed nec diam eu diam mattis viverra. Nulla fringilla, orci ac euismod\u003cbr/\u003esemper, magna diam porttitor mauris, quis sollicitudin sapien justo in libero. Vestibulum mollis mauris\u003cbr/\u003eenim. Morbi euismod magna ac lorem rutrum elementum.\u003c/p\u003e\u003cp\u003eLorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus luctus urna sed urna ultricies ac tempor dui\u003cbr/\u003esagittis. In condimentum facilisis porta. Sed nec diam eu diam mattis viverra. Nulla fringilla, orci ac euismod\u003cbr/\u003esemper, magna diam porttitor mauris, quis sollicitudin sapien justo in libero. Vestibulum mollis mauris\u003cbr/\u003eenim. Morbi euismod magna ac lorem rutrum elementum.\u003c/p\u003e\u003cp\u003e\u003c/p\u003e","image":"shopify://shop_images/WhatsApp_Image_2025-03-13_at_00.50.17_88eb2059.jpg","image_position":"right","link_text":"SHOP NOW","link_url":"shopify://collections/all","subheading":"","title":"ABOUT US/ OUR STORY"},"type":"text-with-image"}}}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "order": [
+    "slideshow",
+    "featured-collections",
+    "custom_liquid_DprVVh",
+    "text_with_image_6NgrBj",
+    "text_with_image_fDXCQD",
+    "slideshow_UDhgiq",
+    "1741704941fd7a028f",
+    "text_with_image_xw7GtA",
+    "blog_posts_YfEt6m",
+    "text_with_image_UetTVi",
+    "follow-on-social",
+    "17447532285aaa6f82"
+  ],
+  "sections": {
+    "1741704941fd7a028f": {
+      "block_order": [
+        "annify_announcement_bar_app_section_EMytkP"
+      ],
+      "blocks": {
+        "annify_announcement_bar_app_section_EMytkP": {
+          "settings": {
+            "annify_block": 0
+          },
+          "type": "shopify://apps/annify-announcement-bar/blocks/app-section/b7f3deb1-f754-4527-8fe4-1ecb66093650"
+        }
+      },
+      "disabled": true,
+      "settings": {
+        "include_margins": true
+      },
+      "type": "apps"
+    },
+    "17447532285aaa6f82": {
+      "block_order": [
+        "socialwidget_instafeed_base_widget_B8tqQ8"
+      ],
+      "blocks": {
+        "socialwidget_instafeed_base_widget_B8tqQ8": {
+          "settings": {},
+          "type": "shopify://apps/socialwidget-instafeed/blocks/base-widget/508b8d5b-b176-4dc6-a0ba-2b222db6eb79"
+        }
+      },
+      "custom_css": [],
+      "settings": {
+        "include_margins": true
+      },
+      "type": "apps"
+    },
+    "blog_posts_YfEt6m": {
+      "block_order": [
+        "blog_MRNLmR"
+      ],
+      "blocks": {
+        "blog_MRNLmR": {
+          "settings": {
+            "blog": "news"
+          },
+          "type": "blog"
+        }
+      },
+      "disabled": true,
+      "settings": {
+        "button_link": "",
+        "button_text": "",
+        "show_category": true,
+        "subheading": "",
+        "title": "OUR JOURNEY SO FAR"
+      },
+      "type": "blog-posts"
+    },
+    "custom_liquid_DprVVh": {
+      "custom_css": [
+        "h2 {width: 50% !important; margin: auto !important; font-size: 35px !important;}",
+        "@media only screen and (max-width: 768px) {h2 {width: 90% !important; margin: auto !important; font-size: 28px !important; padding: 0 10px; }}",
+        " /* Extra small devices (phones, 480px and below) */@media only screen and (max-width: 480px) {h2 {font-size: 24px !important; /* Even smaller text for tiny screens */ }}"
+      ],
+      "settings": {
+        "liquid": "",
+        "subheading": "",
+        "title": "Timeless   Seasonless   Trendless"
+      },
+      "type": "custom-liquid"
+    },
+    "featured-collections": {
+      "block_order": [
+        "featured-collection-0"
+      ],
+      "blocks": {
+        "featured-collection-0": {
+          "settings": {
+            "button_text": "View all products",
+            "collection": "frontpage",
+            "grid_items_count": 8,
+            "title": ""
+          },
+          "type": "collection"
+        }
+      },
+      "settings": {
+        "grid_desktop_items_per_row": 4,
+        "grid_mobile_items_per_row": "2",
+        "layout_mode": "grid",
+        "show_color_swatch": false,
+        "show_product_info": true,
+        "show_vendor": false,
+        "title": ""
+      },
+      "type": "featured-collections"
+    },
+    "follow-on-social": {
+      "settings": {},
+      "type": "follow-on-social"
+    },
+    "slideshow": {
+      "block_order": [
+        "slide-0",
+        "41e75544-fa31-4bfc-a056-14217077c694",
+        "dd84d457-dc19-4bc1-b5dd-981361828f8e"
+      ],
+      "blocks": {
+        "41e75544-fa31-4bfc-a056-14217077c694": {
+          "disabled": true,
+          "settings": {
+            "apply_overlay": true,
+            "button_1_link": "shopify://collections/dresses",
+            "button_1_text": "Shop Now",
+            "button_2_link": "",
+            "button_2_text": "",
+            "content_position": "middleLeft",
+            "subheading": "Dress to Impress, Express Yourself",
+            "title": "Women Dresses"
+          },
+          "type": "image"
+        },
+        "dd84d457-dc19-4bc1-b5dd-981361828f8e": {
+          "disabled": true,
+          "settings": {
+            "apply_overlay": true,
+            "button_1_link": "shopify://collections/women-top",
+            "button_1_text": "Shop Now",
+            "button_2_link": "",
+            "button_2_text": "",
+            "content_position": "middleRight",
+            "subheading": "Fashion with a Feminine Touch",
+            "title": "Women Top  Dresses"
+          },
+          "type": "image"
+        },
+        "slide-0": {
+          "settings": {
+            "apply_overlay": false,
+            "button_1_link": "shopify://collections/all",
+            "button_1_text": "",
+            "button_2_link": "",
+            "button_2_text": "",
+            "content_position": "bottomLeft",
+            "image": "shopify://shop_images/Amara_Grace_Studio_39_wo.jpg",
+            "mobile_image": "shopify://shop_images/Amara_Grace_Studio_21_copy_dead22f1-1c48-4e11-b400-6263eaa8c1e3.jpg",
+            "subheading": "",
+            "title": "Everlasting Elegance"
+          },
+          "type": "image"
+        }
+      },
+      "custom_css": [],
+      "settings": {
+        "autoplay": true,
+        "button_background": "#ffffff",
+        "button_color": "#363636",
+        "cycle_speed": 5,
+        "show_arrow": false,
+        "show_fullscreen": true,
+        "text_color": "#ffffff"
+      },
+      "type": "slideshow"
+    },
+    "slideshow_UDhgiq": {
+      "block_order": [
+        "image_njRTWy",
+        "image_L3RkAP"
+      ],
+      "blocks": {
+        "image_L3RkAP": {
+          "disabled": true,
+          "settings": {
+            "apply_overlay": true,
+            "button_1_link": "",
+            "button_1_text": "",
+            "button_2_link": "",
+            "button_2_text": "",
+            "content_position": "bottomLeft",
+            "subheading": "Slide title",
+            "title": "Tell your story"
+          },
+          "type": "image"
+        },
+        "image_njRTWy": {
+          "disabled": true,
+          "settings": {
+            "apply_overlay": false,
+            "button_1_link": "",
+            "button_1_text": "",
+            "button_2_link": "",
+            "button_2_text": "",
+            "content_position": "bottomLeft",
+            "image": "shopify://shop_images/Untitled_designedf.png",
+            "subheading": "",
+            "title": ""
+          },
+          "type": "image"
+        }
+      },
+      "settings": {
+        "autoplay": true,
+        "button_background": "#ffffff",
+        "button_color": "#363636",
+        "cycle_speed": 5,
+        "show_arrow": false,
+        "show_fullscreen": false,
+        "text_color": "#ffffff"
+      },
+      "type": "slideshow"
+    },
+    "text_with_image_6NgrBj": {
+      "custom_css": [
+        "h2 {width: 70% !important; margin: auto !important; font-size: 35px !important;}",
+        "p {font-size: 16px;}",
+        "@media only screen and (max-width: 768px) {h2 {width: 90% !important; /* Takes more width on small screens */ font-size: 28px !important; /* Smaller font size for mobile */ padding: 0 10px; /* Adds some side padding */ }}",
+        " /* Extra small devices (phones, 480px and below) */@media only screen and (max-width: 480px) {h2 {font-size: 24px !important; /* Even smaller text for tiny screens */ }}"
+      ],
+      "settings": {
+        "content": "<p>Step into the world of Amara Grace through our Editorial Gallery. Discover our pieces in a new light captured in a sun soaked location that evokes a sense of calm, escape, and warm weather ease. From coastal textures to resort inspired moments, explore how our seasonless staples come to life beyond the studio.</p>",
+        "image": "shopify://shop_images/Tezza-2592.jpg",
+        "image_position": "left",
+        "link_text": "EXPLORE",
+        "link_url": "https://amara-grace.com/pages/lookbook",
+        "subheading": "",
+        "title": "EDITORIAL"
+      },
+      "type": "text-with-image"
+    },
+    "text_with_image_UetTVi": {
+      "disabled": true,
+      "settings": {
+        "content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus luctus urna sed urna<br/>ultricies ac tempor dui sagittis. In condimentum facilisis porta. Sed nec diam eu diam<br/>mattis viverra. Nulla fringilla, orci ac euismod semper, magna diam porttitor mauris,<br/>quis sollicitudin sapien justo in libero. Vestibulum mollis mauris</p>",
+        "image": "shopify://shop_images/41d7f141563921d89420500caf81cf70.jpg",
+        "image_position": "left",
+        "link_text": "",
+        "link_url": "",
+        "subheading": "",
+        "title": "OUR PROMISE"
+      },
+      "type": "text-with-image"
+    },
+    "text_with_image_fDXCQD": {
+      "disabled": true,
+      "settings": {
+        "content": "<p>Add your own custom content to give more information about your store, availability details...</p>",
+        "image_position": "left",
+        "link_text": "",
+        "link_url": "",
+        "subheading": "Sub-heading",
+        "title": "Title"
+      },
+      "type": "text-with-image"
+    },
+    "text_with_image_xw7GtA": {
+      "disabled": true,
+      "settings": {
+        "content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus luctus urna sed urna ultricies ac tempor dui<br/>sagittis. In condimentum facilisis porta. Sed nec diam eu diam mattis viverra. Nulla fringilla, orci ac euismod<br/>semper, magna diam porttitor mauris, quis sollicitudin sapien justo in libero. Vestibulum mollis mauris<br/>enim. Morbi euismod magna ac lorem rutrum elementum.</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus luctus urna sed urna ultricies ac tempor dui<br/>sagittis. In condimentum facilisis porta. Sed nec diam eu diam mattis viverra. Nulla fringilla, orci ac euismod<br/>semper, magna diam porttitor mauris, quis sollicitudin sapien justo in libero. Vestibulum mollis mauris<br/>enim. Morbi euismod magna ac lorem rutrum elementum.</p><p></p>",
+        "image": "shopify://shop_images/WhatsApp_Image_2025-03-13_at_00.50.17_88eb2059.jpg",
+        "image_position": "right",
+        "link_text": "SHOP NOW",
+        "link_url": "shopify://collections/all",
+        "subheading": "",
+        "title": "ABOUT US/ OUR STORY"
+      },
+      "type": "text-with-image"
+    }
+  }
+}
